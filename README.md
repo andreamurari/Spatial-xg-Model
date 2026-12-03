@@ -21,6 +21,31 @@ endorsed by StatsBomb.
 - Applies the trained model to the men's Euro, men's World Cup and women's CSV
 	datasets, then compares results with the StatsBomb xG benchmark.
 
+## Results
+
+The model is trained on the men's Euro dataset, so the two datasets below were
+not used to fit it. The baseline always predicts the training goal rate (9.9%).
+
+| Dataset | Shots | Model | Brier | Log loss | ROC AUC |
+| --- | --- | --- | --- | --- | --- |
+| Men's World Cup | 1,446 | Spatial xG | 0.087 | 0.295 | 0.826 |
+| | | StatsBomb xG | 0.083 | 0.285 | 0.838 |
+| | | Constant rate | 0.112 | 0.387 | 0.500 |
+| Women's Euro | 1,714 | Spatial xG | 0.085 | 0.291 | 0.812 |
+| | | StatsBomb xG | 0.082 | 0.277 | 0.836 |
+| | | Constant rate | 0.103 | 0.362 | 0.500 |
+
+Lower is better for Brier score and log loss, higher is better for ROC AUC. The
+model clearly improves on the constant baseline, while StatsBomb xG scores
+better on all three metrics.
+
+![Calibration by predicted xG decile](docs/calibration.png)
+
+In total the model predicts fewer goals than were scored on both datasets
+(169.1 vs 185 at the World Cup, 186.6 vs 200 at the Women's Euro). The
+calibration plot shows most of the gap in the mid-range bins (roughly 0.1–0.2
+xG), where the actual goal rate sits above the prediction.
+
 ## Repository contents
 
 | File | Purpose |
